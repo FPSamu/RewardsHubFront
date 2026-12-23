@@ -1,11 +1,11 @@
 /**
  * Película del mostrador: cuadros ya renderizados en Blender que se dibujan
- * según el scroll. Los cuadros viven en public/counter/v1/{wide,tall}/NNN.webp.
- * Si se vuelven a renderizar, súbelos a otra carpeta (v2), porque se guardan en caché un año.
+ * según el scroll. Los cuadros viven en public/counter/v2/{wide,tall}/NNN.webp.
+ * Si se vuelven a renderizar, súbelos a otra carpeta (v3), porque se guardan en caché un año.
  */
 import { FRAMES, SPOTS } from './frames';
 
-const BASE = '/counter/v1';
+const BASE = '/counter/v2';
 const LAST = FRAMES[FRAMES.length - 1];
 
 export const frameUrl = (shape, frame) => `${BASE}/${shape}/${String(frame).padStart(3, '0')}.webp`;

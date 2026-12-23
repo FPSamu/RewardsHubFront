@@ -5,72 +5,19 @@ import authService from '../services/authService';
 import SEO from '../components/SEO';
 
 import { CounterOpening } from '../components/home/CounterOpening';
+import { RewardsSection } from '../components/home/RewardsSection';
 import { Marquee } from '../components/home/Marquee';
-import { StepsSection } from '../components/home/StepsSection';
-import { FunctionsSection } from '../components/home/FunctionsSection';
-import { BenefitsSection } from '../components/home/BenefitsSection';
+import { FeaturesSection } from '../components/home/FeaturesSection';
 import { ClientsSection } from '../components/home/ClientsSection';
 import { PricingSection } from '../components/home/PricingSection';
 import { FaqSection } from '../components/home/FaqSection';
-import { CtaFooterSection } from '../components/home/CtaFooterSection';
-
-const CSS_KEYFRAMES = `
-  @keyframes heroFloat1 {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    33% { transform: translateY(-10px) rotate(1deg); }
-    66% { transform: translateY(-5px) rotate(-0.5deg); }
-  }
-  @keyframes heroFloat2 {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-14px) rotate(-1deg); }
-  }
-  @keyframes heroFloat3 {
-    0%, 100% { transform: translateY(0px); }
-    40% { transform: translateY(-8px); }
-    80% { transform: translateY(-4px); }
-  }
-  @keyframes orbPulse {
-    0%, 100% { opacity: 0.08; transform: scale(1); }
-    50% { opacity: 0.14; transform: scale(1.08); }
-  }
-  @keyframes shimmerText {
-    0% { background-position: 0% center; }
-    100% { background-position: 200% center; }
-  }
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes scrollDot {
-    0%, 100% { transform: translateY(0); opacity: 1; }
-    50% { transform: translateY(8px); opacity: 0.4; }
-  }
-  @keyframes blobFloat {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    33% { transform: translate(3%, -4%) scale(1.06); }
-    66% { transform: translate(-3%, 3%) scale(0.95); }
-  }
-  @keyframes travelDot {
-    0% { left: -15%; opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { left: 105%; opacity: 0; }
-  }
-`;
+import { ClosingSection, SiteFooter } from '../components/home/ClosingSection';
+import '../components/home/sections.css';
 
 function Landing() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Inject keyframes once
-    const styleId = 'landing-keyframes';
-    if (!document.getElementById(styleId)) {
-      const el = document.createElement('style');
-      el.id = styleId;
-      el.textContent = CSS_KEYFRAMES;
-      document.head.appendChild(el);
-    }
-
     // Auth redirect
     const token = authService.getToken();
     if (token) {
@@ -81,7 +28,7 @@ function Landing() {
 
   return (
     // overflow-x-clip y no -hidden: con hidden, la apertura fija (sticky) deja de funcionar
-    <div className="min-h-screen overflow-x-clip" style={{ background: '#FAFAFA' }}>
+    <div className="rhl min-h-screen overflow-x-clip">
       <SEO
         title="RewardsHub - Plataforma de Recompensas y Fidelización para Negocios"
         description="Conecta con tus clientes y fideliza con RewardsHub. Sistema de puntos y recompensas diseñado para pequeños y grandes negocios."
@@ -115,15 +62,15 @@ function Landing() {
 
       <main>
         <CounterOpening />
+        <RewardsSection />
         <Marquee />
-        <StepsSection />
-        <FunctionsSection />
-        <BenefitsSection />
+        <FeaturesSection />
         <ClientsSection />
         <PricingSection />
         <FaqSection />
+        <ClosingSection />
       </main>
-      <CtaFooterSection />
+      <SiteFooter />
     </div>
   );
 }

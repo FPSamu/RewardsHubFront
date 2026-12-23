@@ -5,7 +5,7 @@ import { useReducedMotion } from 'framer-motion';
 import { HomeNav } from './HomeNav';
 import { frameUrl, playFilm } from './counter/film';
 import { money, PRICE_MONTH, PRICE_YEAR } from './pricing';
-import { SIGNUP, SIGNUP_CLIENT } from './primitives';
+import { SIGNUP, SIGNUP_CLIENT } from './links';
 import './CounterOpening.css';
 
 /** Tramo del scroll (0..1) en que se lee cada texto. */

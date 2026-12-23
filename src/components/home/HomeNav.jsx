@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import { SIGNUP } from './primitives';
+import { SIGNUP } from './links';
 
 const NAV_LINKS = [
   { href: '#como-funciona', label: 'Cómo funciona' },
@@ -11,9 +11,10 @@ const NAV_LINKS = [
 ];
 
 /** Logotipo en un solo color, para que cambie de tinta a blanco con la luz de la escena. */
-function InkLogo() {
+export function InkLogo() {
   return (
-    <Link to="/" aria-label="RewardsHub, inicio" className="rhc-logo">
+    <Link to="/" className="rhc-logo">
+      <span className="sr-only">RewardsHub, inicio</span>
       <svg viewBox="0 0 31 28" fill="currentColor" aria-hidden="true">
         <path d="M.5 8.8h8.1l8 11.5L5.9 27.7l3.3-12.3zM9.2.3h12.7c4.1.7 7.9 4.1 7.9 8.8 0 4.6-3 6.5-4.1 7.1l4.8 11.5-7.4-3.9-7.4-10.5h3.2c2.9 0 5.2-.9 5.2-3.8 0-3.4-3.1-4.5-5.2-4.5h-7.6z" />
       </svg>
