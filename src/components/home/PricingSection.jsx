@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { animate, LayoutGroup, motion, useInView, useReducedMotion } from 'framer-motion';
 
 import iconCheck from '../../assets/landing/icon-check-amber.svg';
+import { money, PRICE_MONTH, PRICE_YEAR } from './pricing';
 import { RhButton, SIGNUP_BUSINESS } from './primitives';
 import { Watermark } from './Watermark';
 
@@ -20,7 +21,7 @@ const PLANS = [
     id: 'mensual',
     name: 'MENSUAL',
     toggle: 'Mensual',
-    price: 399,
+    price: PRICE_MONTH,
     unit: 'MXN /mes',
     note: 'Paga mes a mes, sin compromiso. Cancela cuando quieras.',
   },
@@ -29,14 +30,12 @@ const PLANS = [
     name: 'ANUAL',
     toggle: 'Anual · ahorra 25%',
     toggleShort: 'Anual · -25%',
-    price: 3599,
+    price: PRICE_YEAR,
     unit: 'MXN /año',
     note: 'Menos de $300 al mes. Ahorras $1,189 frente al plan mensual.',
     badge: 'MEJOR PRECIO',
   },
 ];
-
-const money = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
 
 /** Precio que cuenta desde cero la primera vez que se ve. */
 function Price({ value, className }) {

@@ -4,7 +4,7 @@ import { APP_URL } from '../utils/appUrl';
 import authService from '../services/authService';
 import SEO from '../components/SEO';
 
-import { HeroSection } from '../components/home/HeroSection';
+import { CounterOpening } from '../components/home/CounterOpening';
 import { Marquee } from '../components/home/Marquee';
 import { StepsSection } from '../components/home/StepsSection';
 import { FunctionsSection } from '../components/home/FunctionsSection';
@@ -80,7 +80,8 @@ function Landing() {
   }, [navigate]);
 
   return (
-    <div className="min-h-screen overflow-x-hidden" style={{ background: '#FAFAFA' }}>
+    // overflow-x-clip y no -hidden: con hidden, la apertura fija (sticky) deja de funcionar
+    <div className="min-h-screen overflow-x-clip" style={{ background: '#FAFAFA' }}>
       <SEO
         title="RewardsHub - Plataforma de Recompensas y Fidelización para Negocios"
         description="Conecta con tus clientes y fideliza con RewardsHub. Sistema de puntos y recompensas diseñado para pequeños y grandes negocios."
@@ -113,7 +114,7 @@ function Landing() {
       />
 
       <main>
-        <HeroSection />
+        <CounterOpening />
         <Marquee />
         <StepsSection />
         <FunctionsSection />

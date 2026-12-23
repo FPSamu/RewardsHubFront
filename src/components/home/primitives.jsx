@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom';
 
 import rMark from '../../assets/landing/r-mark.svg';
-import iconQr from '../../assets/landing/icon-qr.svg';
 import arrowInk from '../../assets/landing/icon-arrow-right-ink.svg';
 import arrowLight from '../../assets/landing/icon-arrow-right-light.svg';
-import arrowAmber from '../../assets/landing/icon-arrow-right-amber.svg';
 
 /** Rutas de registro. Sin ?tipo=, AuthPage pregunta primero si es cliente o negocio. */
 export const SIGNUP = '/signup';
@@ -51,25 +49,5 @@ export function RhButton({ to, children, variant = 'primary', arrow = false, com
         <img src={v.arrow} alt="" width={20} height={20} className="size-5 transition-transform duration-200 group-hover:translate-x-1" />
       )}
     </Tag>
-  );
-}
-
-/**
- * Acceso para clientes finales, debajo de los botones del hero. Va discreto
- * para no competir con la acción principal (la prueba para negocios).
- */
-export function ClientAccess({ className = '' }) {
-  return (
-    <Link
-      to={SIGNUP_CLIENT}
-      className={`group inline-flex min-h-11 items-center justify-center gap-2.5 font-rh-sans text-base leading-[1.4] text-rh-on-dark-muted transition-colors hover:text-rh-on-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rh-brand-400 md:justify-start ${className}`}
-    >
-      <img src={iconQr} alt="" width={20} height={20} className="size-5 shrink-0" />
-      <span>
-        ¿Eres cliente?{' '}
-        <span className="font-semibold text-rh-brand-400 underline decoration-1 underline-offset-4">Junta puntos gratis</span>
-      </span>
-      <img src={arrowAmber} alt="" width={18} height={18} className="hidden size-[18px] shrink-0 transition-transform duration-200 group-hover:translate-x-1 min-[360px]:block" />
-    </Link>
   );
 }
