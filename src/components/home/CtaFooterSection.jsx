@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import posterCoin from '../../assets/landing/cta-coin.webp';
 import glow from '../../assets/landing/glow-cta.svg';
 import rMark from '../../assets/landing/r-mark.svg';
-import { RhButton, SIGNUP_BUSINESS, SIGNUP_CLIENT } from './primitives';
+import { RhButton, SIGNUP, SIGNUP_CLIENT } from './primitives';
 import { supportsWebGL } from './webgl';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -18,7 +18,9 @@ const CoinScene3D = lazy(() => import('./CoinScene3D'));
 const SLOT_GLOW =
   'radial-gradient(50% 50% at 50% 50%, rgba(255,183,51,0.3) 0%, rgba(255,212,138,0.1) 60%, rgba(255,212,138,0) 100%)';
 
-// "Contacto" queda como texto hasta tener un correo o página de contacto
+// Mismo correo que aparece en el aviso de privacidad
+const CONTACT_EMAIL = 'mailto:rewardshubplat@gmail.com';
+
 const FOOTER_COLUMNS = [
   {
     title: 'PRODUCTO',
@@ -39,19 +41,18 @@ const FOOTER_COLUMNS = [
   {
     title: 'EMPRESA',
     links: [
-      { label: 'Contacto', to: null },
+      { label: 'Contacto', to: CONTACT_EMAIL },
       { label: 'Términos', to: '/terminos' },
       { label: 'Privacidad', to: '/privacidad' },
     ],
   },
 ];
 
-const LINK = 'font-rh-sans text-sm leading-[1.5] text-rh-on-dark-muted';
+const LINK = 'py-0.5 font-rh-sans text-sm leading-[1.5] text-rh-on-dark-muted';
 
 function FooterLink({ label, to }) {
   const cls = `${LINK} transition-colors duration-200 hover:text-rh-brand-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-brand-400`;
-  if (!to) return <span className={LINK}>{label}</span>;
-  if (to.startsWith('#')) return <a href={to} className={cls}>{label}</a>;
+  if (/^(#|mailto:)/.test(to)) return <a href={to} className={cls}>{label}</a>;
   if (/^https?:/.test(to)) {
     return (
       <a href={to} target="_blank" rel="noopener noreferrer" className={cls}>
@@ -160,7 +161,7 @@ export function CtaFooterSection() {
               </em>
             </motion.h2>
             <motion.div {...enter(0.08)} className="flex flex-col gap-3 md:flex-row">
-              <RhButton to={SIGNUP_BUSINESS} arrow className="w-full md:w-auto">
+              <RhButton to={SIGNUP} arrow className="w-full md:w-auto">
                 Prueba 1 mes gratis
               </RhButton>
               <RhButton to={SIGNUP_CLIENT} variant="secondaryDark" className="w-full md:w-auto">
@@ -187,7 +188,7 @@ export function CtaFooterSection() {
             </div>
             <nav aria-label="Enlaces del sitio" className="grid grid-cols-2 gap-x-6 gap-y-8 md:contents">
               {FOOTER_COLUMNS.map((col) => (
-                <div key={col.title} className="flex flex-col gap-3 whitespace-nowrap">
+                <div key={col.title} className="flex flex-col gap-2 whitespace-nowrap">
                   <p className="font-rh-mono text-xs font-medium leading-[1.2] tracking-[0.08em] text-rh-on-dark">{col.title}</p>
                   {col.links.map((l) => (
                     <FooterLink key={l.label} {...l} />

@@ -2,7 +2,7 @@ import { useEffect, useId, useState } from 'react';
 
 import menu40 from '../../assets/landing/icon-menu-40.svg';
 import menu44 from '../../assets/landing/icon-menu-44.svg';
-import { Logo, RhButton, SIGNUP_BUSINESS, SIGNUP_CLIENT } from './primitives';
+import { Logo, RhButton, SIGNUP } from './primitives';
 
 const NAV_LINKS = [
   { href: '#como-funciona', label: 'Cómo funciona' },
@@ -34,7 +34,7 @@ export function HomeNav() {
       >
         <Logo className="shrink-0" />
 
-        <ul className="hidden items-center gap-9 lg:flex">
+        <ul className="hidden items-center gap-7 min-[1160px]:flex xl:gap-9">
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
               <a
@@ -51,7 +51,7 @@ export function HomeNav() {
           <RhButton to="/login" variant="secondaryDark" compact className="hidden md:inline-flex">
             Soy cliente
           </RhButton>
-          <RhButton to={SIGNUP_CLIENT} className="hidden md:inline-flex">
+          <RhButton to={SIGNUP} className="hidden md:inline-flex">
             Empieza gratis
           </RhButton>
           <button
@@ -60,7 +60,7 @@ export function HomeNav() {
             aria-expanded={open}
             aria-controls={panelId}
             onClick={() => setOpen((o) => !o)}
-            className="shrink-0 rounded-full transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-brand-400 lg:hidden"
+            className="shrink-0 rounded-full transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-brand-400 min-[1160px]:hidden"
           >
             <img src={menu40} alt="" width={40} height={40} className="size-10 md:hidden" />
             <img src={menu44} alt="" width={44} height={44} className="hidden size-11 md:block" />
@@ -71,7 +71,7 @@ export function HomeNav() {
       {open && (
         <div
           id={panelId}
-          className="absolute inset-x-0 top-full mt-3 rounded-[28px] border border-rh-ink-700 bg-rh-ink-900/95 p-3 shadow-[0_24px_48px_rgba(0,0,0,0.45)] backdrop-blur-[12px] lg:hidden"
+          className="absolute inset-x-0 top-full mt-3 rounded-[28px] border border-rh-ink-700 bg-rh-ink-900/95 p-3 shadow-[0_24px_48px_rgba(0,0,0,0.45)] backdrop-blur-[12px] min-[1160px]:hidden"
         >
           <ul className="flex flex-col">
             {NAV_LINKS.map((l) => (
@@ -90,7 +90,7 @@ export function HomeNav() {
             <RhButton to="/login" variant="secondaryDark" compact>
               Soy cliente
             </RhButton>
-            <RhButton to={SIGNUP_CLIENT}>Empieza gratis</RhButton>
+            <RhButton to={SIGNUP}>Empieza gratis</RhButton>
           </div>
         </div>
       )}

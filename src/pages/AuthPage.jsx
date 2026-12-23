@@ -1,11 +1,15 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import authService from '../services/authService';
 import SEO from '../components/SEO';
 import { AnimatedAuthLayout } from '../components/auth/AnimatedAuthLayout';
 import { AuthHeroPanel } from '../components/auth/AuthHeroPanel';
 import { LoginFormSection } from '../components/auth/LoginFormSection';
+import { AccountTypeChooser } from '../components/auth/AccountTypeChooser';
 import { SignUpFormSection } from '../components/auth/SignUpFormSection';
+
+// ?tipo= de la URL → tipo de cuenta
+const ACCOUNT_TYPES = { cliente: 'client', negocio: 'business' };
 
 const EMPTY_LOGIN  = { email: '', password: '' };
 const EMPTY_SIGNUP = { name: '', email: '', password: '', confirmPassword: '' };
@@ -48,10 +52,13 @@ function AuthPage() {
   const [displayedMode, setDisplayedMode] = useState(initialMode);
   const [formVisible,   setFormVisible]   = useState(true);
 
-  // La landing manda ?tipo=negocio|cliente para preseleccionar el tipo de cuenta
-  const [accountType, setAccountType] = useState(
-    searchParams.get('tipo') === 'negocio' ? 'business' : 'client'
-  ); // 'client' | 'business'
+  // ?tipo=negocio|cliente abre directo ese formulario; sin él se pregunta primero
+  const tipo = searchParams.get('tipo');
+  const [accountType, setAccountType] = useState(ACCOUNT_TYPES[tipo] ?? null); // 'client' | 'business' | null
+  useEffect(() => {
+    // El URL manda, así funciona el botón "atrás" del navegador
+    if (location.pathname === '/signup') setAccountType(ACCOUNT_TYPES[tipo] ?? null);
+  }, [location.pathname, tipo]);
   // Login normal o modo cajero: ?modo=cajero (enlace directo) o lo que recuerde el dispositivo
   const [loginMode, setLoginMode] = useState(() =>
     searchParams.get('modo') === 'cajero' ? 'cashier' : readSavedLoginMode()
@@ -231,7 +238,7 @@ function AuthPage() {
 
   const signupProps = {
     accountType,
-    setAccountType,
+    onChangeAccountType: () => navigate('/signup'),
     formData:       signupData,
     onChange:       handleSignupChange,
     onSubmit:       handleSignupSubmit,
@@ -256,7 +263,15 @@ function AuthPage() {
       {displayedMode === 'login' && subscribedBanner}
       {displayedMode === 'login'
         ? <LoginFormSection  {...loginProps}  isMobile={isMobile} />
-        : <SignUpFormSection {...signupProps} isMobile={isMobile} />}
+        : accountType
+          ? <SignUpFormSection {...signupProps} isMobile={isMobile} />
+          : (
+            <AccountTypeChooser
+              onChoose={(type) => navigate(`/signup?tipo=${type === 'business' ? 'negocio' : 'cliente'}`)}
+              onSwitchToLogin={() => switchMode('login')}
+              isMobile={isMobile}
+            />
+          )}
     </div>
   );
 

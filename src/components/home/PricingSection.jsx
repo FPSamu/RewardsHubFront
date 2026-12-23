@@ -32,7 +32,7 @@ const PLANS = [
     price: 3599,
     unit: 'MXN /año',
     note: 'Menos de $300 al mes. Ahorras $1,189 frente al plan mensual.',
-    badge: 'MÁS POPULAR',
+    badge: 'MEJOR PRECIO',
   },
 ];
 
@@ -67,13 +67,25 @@ function Price({ value, className }) {
 
 /** Selector Mensual / Anual: la pastilla oscura se desliza a la opción elegida. */
 function BillingToggle({ value, onChange }) {
+  const buttons = useRef([]);
+
+  // Un radiogroup se recorre con las flechas; Tab entra solo a la opción elegida
+  const onKeyDown = (e, i) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = (i + step + PLANS.length) % PLANS.length;
+    onChange(PLANS[next].id);
+    buttons.current[next]?.focus();
+  };
+
   return (
     <div
       role="radiogroup"
       aria-label="Plan de pago"
       className="flex w-full gap-1 rounded-full bg-rh-paper-200 p-1 md:w-auto"
     >
-      {PLANS.map((p) => {
+      {PLANS.map((p, i) => {
         const active = value === p.id;
         return (
           <button
@@ -81,8 +93,13 @@ function BillingToggle({ value, onChange }) {
             type="button"
             role="radio"
             aria-checked={active}
+            tabIndex={active ? 0 : -1}
+            ref={(el) => {
+              buttons.current[i] = el;
+            }}
+            onKeyDown={(e) => onKeyDown(e, i)}
             onClick={() => onChange(p.id)}
-            className={`relative flex-1 whitespace-nowrap rounded-full px-5 py-3 font-rh-sans text-[15px] font-medium leading-none transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-brand-400 md:flex-none ${
+            className={`relative flex-1 whitespace-nowrap rounded-full px-5 py-3 font-rh-sans text-[15px] font-medium leading-none transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-ink-950 md:flex-none ${
               active ? 'text-rh-on-dark' : 'text-rh-on-light hover:text-rh-brand-800'
             }`}
           >
@@ -258,6 +275,10 @@ export function PricingSection() {
             ))}
           </div>
         </LayoutGroup>
+
+        <p className="text-center font-rh-sans text-base leading-[1.55] text-rh-on-light-muted">
+          Se pide una tarjeta para activar la prueba. No se te cobra nada durante los primeros 30 días.
+        </p>
       </div>
     </section>
   );

@@ -6,7 +6,7 @@ export default {
       colors: {
         // Tokens de la landing (Figma "RewardsHub – Landing Page")
         rh: {
-          brand: { 100: "#FDF3DC", 200: "#FFD48A", 400: "#FFB733", 600: "#EBA626", 800: "#A8650A" },
+          brand: { 100: "#FDF3DC", 200: "#FFD48A", 400: "#FFB733", 600: "#EBA626", 800: "#7E4A06" },
           ink: { 950: "#13110A", 900: "#1E1A0F", 800: "#262013", 700: "#3A3220", 500: "#6B5B2E" },
           paper: { 50: "#FAFAF6", 100: "#F5EFE0", 200: "#EDE3C8" },
           "on-dark": "#F5EFE0",

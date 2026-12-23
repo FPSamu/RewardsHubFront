@@ -586,7 +586,7 @@ function CarouselDots({ track, count }) {
   );
 
   return (
-    <div className="flex items-center gap-1.5 pl-5 md:hidden">
+    <div className="flex items-center gap-1 pl-4 md:hidden">
       {Array.from({ length: count }, (_, i) => (
         <button
           key={i}
@@ -594,7 +594,7 @@ function CarouselDots({ track, count }) {
           aria-label={`Ver ventaja ${i + 1}`}
           aria-current={active === i}
           onClick={() => goTo(i)}
-          className="flex h-6 items-center"
+          className="flex h-6 min-w-6 items-center justify-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-rh-ink-950"
         >
           <span
             className={`block h-2 rounded-[4px] transition-all duration-300 ${active === i ? 'w-6 bg-rh-ink-900' : 'w-2 bg-rh-paper-200'}`}

@@ -15,7 +15,7 @@ import dotAmber28 from '../../assets/landing/chip-dot-amber-28.svg';
 import dotBrown28 from '../../assets/landing/chip-dot-brown-28.svg';
 
 import { HomeNav } from './HomeNav';
-import { ClientAccess, RhButton, SIGNUP_BUSINESS, SIGNUP_CLIENT } from './primitives';
+import { ClientAccess, RhButton, SIGNUP } from './primitives';
 import { supportsWebGL } from './webgl';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -95,7 +95,7 @@ function HeroVisual() {
   }, [use3D]);
 
   return (
-    <div ref={box} className="relative h-[360px] w-full shrink-0 md:h-[500px] lg:h-[600px] lg:w-[580px]">
+    <div ref={box} className="relative h-[360px] w-full shrink-0 md:h-[500px] lg:h-[clamp(420px,72vh,600px)] lg:w-[44%] lg:max-w-[580px]">
       {/* 3D Slot: render del teléfono + monedas sobre un brillo radial */}
       <div
         className="absolute inset-0 rounded-[32px]"
@@ -142,7 +142,7 @@ function HeroVisual() {
         title="+120 puntos"
         subtitle="Café Luna · hace 2 s"
         delay={0.7}
-        className="left-[14px] top-[200px] md:left-[28px] md:top-[380px] lg:left-[-24px] lg:top-[372px]"
+        className="bottom-0 left-0 md:bottom-auto md:left-[28px] md:top-[380px] lg:left-[-24px] lg:top-[62%]"
       />
       <FloatChip
         dot={dotBrown}
@@ -152,7 +152,7 @@ function HeroVisual() {
         subtitleShort="Postre gratis"
         delay={0.95}
         drift={-10}
-        className="left-[143px] top-[58px] md:left-[63.4%] md:top-[64px] lg:left-[330px] lg:top-[60px]"
+        className="right-0 top-0 md:left-[63.4%] md:right-auto md:top-[64px] lg:left-auto lg:right-0 lg:top-[8%]"
       />
     </div>
   );
@@ -168,21 +168,17 @@ export function HeroSection() {
   return (
     <section className="relative isolate overflow-hidden bg-rh-ink-950">
       <Glows />
-      <div className="relative mx-auto flex max-w-[1440px] flex-col items-start gap-10 px-5 pb-10 pt-4 md:gap-14 md:px-12 md:pb-12 md:pt-6 lg:gap-[72px] lg:px-20 lg:pb-16">
+      <div className="relative mx-auto flex max-w-[1440px] flex-col items-start gap-10 px-5 pb-10 pt-4 md:gap-14 md:px-12 md:pb-12 md:pt-6 lg:gap-10 lg:px-20 lg:pb-12">
         <HomeNav />
 
         <div className="flex w-full flex-col items-start gap-10 md:gap-14 lg:flex-row lg:items-center lg:gap-12">
           <div className="flex w-full min-w-0 flex-col items-start gap-6 md:gap-7 lg:flex-1">
-            <motion.div {...enter(0)} className="w-full md:w-auto">
-              <ClientAccess className="w-full md:w-auto" />
-            </motion.div>
-
             <motion.h1
               {...enter(0.08)}
-              className="w-full font-rh-display text-[54px] font-extrabold leading-[0.96] tracking-[-0.025em] text-rh-on-dark md:text-[88px] md:leading-[0.94] md:tracking-[-0.035em] lg:text-[128px] lg:leading-[0.92] lg:tracking-[-0.04em]"
+              className="w-full font-rh-display text-[54px] font-extrabold leading-[0.96] tracking-[-0.025em] text-rh-on-dark md:text-[88px] md:leading-[0.94] md:tracking-[-0.035em] lg:text-[clamp(68px,min(7.6vw,14vh),112px)] lg:leading-[0.94] lg:tracking-[-0.04em]"
             >
               Clientes que{' '}
-              <em className="font-rh-serif text-[59px] font-normal italic tracking-[-0.02em] text-rh-brand-400 md:text-[97px] lg:text-[141px]">
+              <em className="font-rh-serif text-[59px] font-normal italic tracking-[-0.02em] text-rh-brand-400 md:text-[97px] lg:text-[1.1em]">
                 vuelven
               </em>{' '}
               solos.
@@ -197,7 +193,7 @@ export function HeroSection() {
             </motion.p>
 
             <motion.div {...enter(0.24)} className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-center">
-              <RhButton to={SIGNUP_CLIENT} arrow className="w-full md:w-auto">
+              <RhButton to={SIGNUP} arrow className="w-full md:w-auto">
                 Prueba 1 mes gratis
               </RhButton>
               <RhButton to="#como-funciona" variant="secondaryDark" className="w-full md:w-auto">
@@ -211,6 +207,10 @@ export function HeroSection() {
             >
               Sin permanencia · Cancela cuando quieras<span className="hidden md:inline"> · Configura en minutos</span>
             </motion.p>
+
+            <motion.div {...enter(0.36)} className="w-full md:w-auto">
+              <ClientAccess className="w-full md:w-auto" />
+            </motion.div>
           </div>
 
           <HeroVisual />

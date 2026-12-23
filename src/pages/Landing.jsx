@@ -83,7 +83,7 @@ function Landing() {
     <div className="min-h-screen overflow-x-hidden" style={{ background: '#FAFAFA' }}>
       <SEO
         title="RewardsHub - Plataforma de Recompensas y Fidelización para Negocios"
-        description="Conecta con tus clientes y fideliza con RewardsHub. Sistema de puntos y recompensas diseñado para pequeños y grandes negocios. Más de 500 negocios y 10K clientes conectados."
+        description="Conecta con tus clientes y fideliza con RewardsHub. Sistema de puntos y recompensas diseñado para pequeños y grandes negocios."
         keywords="recompensas, fidelización, puntos, lealtad, negocios, clientes, QR, programa de puntos, descuentos, premios, loyalty program, programa de lealtad"
         image="https://rewards-hub-app.s3.us-east-2.amazonaws.com/app/logoRewardsHub.png"
         type="website"
@@ -106,25 +106,22 @@ function Landing() {
             {
               "@type": "WebSite",
               "name": "RewardsHub",
-              "url": APP_URL + "/",
-              "potentialAction": {
-                "@type": "SearchAction",
-                "target": APP_URL + "/client/dashboard/map?search={search_term_string}",
-                "query-input": "required name=search_term_string"
-              }
+              "url": APP_URL + "/"
             }
           ]
         }}
       />
 
-      <HeroSection />
-      <Marquee />
-      <StepsSection />
-      <FunctionsSection />
-      <BenefitsSection />
-      <ClientsSection />
-      <PricingSection />
-      <FaqSection />
+      <main>
+        <HeroSection />
+        <Marquee />
+        <StepsSection />
+        <FunctionsSection />
+        <BenefitsSection />
+        <ClientsSection />
+        <PricingSection />
+        <FaqSection />
+      </main>
       <CtaFooterSection />
     </div>
   );

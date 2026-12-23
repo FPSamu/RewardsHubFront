@@ -17,7 +17,7 @@ const FAQS = [
   },
   {
     q: '¿Cómo funciona el mes gratis?',
-    a: 'Eliges el plan mensual o el anual y los primeros 30 días no pagas nada. Al terminar la prueba se cobra el plan que elegiste, a menos que canceles antes.',
+    a: 'Eliges el plan mensual o el anual y registras tu tarjeta para activar la prueba. Los primeros 30 días no se te cobra nada. Al terminar se cobra el plan que elegiste, a menos que canceles antes.',
   },
   {
     q: '¿Puedo manejar varias sucursales?',
@@ -48,7 +48,7 @@ function FaqItem({ item, open, onToggle, index }) {
           aria-expanded={open}
           aria-controls={`${id}-a`}
           onClick={onToggle}
-          className="group flex w-full items-center justify-between gap-4 py-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rh-brand-400 md:gap-6 md:py-[26px] lg:py-7"
+          className="group flex w-full items-center justify-between gap-4 py-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rh-ink-950 md:gap-6 md:py-[26px] lg:py-7"
         >
           <span
             className={`flex-1 font-rh-display text-lg font-bold leading-[1.15] tracking-[-0.01em] transition-[color,transform] duration-300 md:text-[22px] md:leading-[1.1] ${

@@ -188,6 +188,7 @@ export function FunctionsSection() {
                 corazonadas.
               </Responsive>
             </p>
+            <p className="-mb-2 font-rh-sans text-sm leading-[1.5] text-rh-on-dark-muted">Datos de ejemplo</p>
             <ul className="flex flex-wrap gap-2 md:flex-nowrap md:gap-3 lg:flex-wrap">
               {KPIS.map((k) => (
                 <li

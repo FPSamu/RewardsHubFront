@@ -68,7 +68,7 @@ function YearlyCard({ plan, onSubscribe, loading }) {
       <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap">
         <span className="px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest text-white"
           style={{ background: 'linear-gradient(135deg, #EBA626, #FFD876)' }}>
-          Mejor valor · ahorra $1,188
+          Mejor valor · ahorra $1,189
         </span>
       </div>
 
@@ -77,7 +77,7 @@ function YearlyCard({ plan, onSubscribe, loading }) {
         style={{ background: '#EBA626' }} />
 
       <p className="text-amber-400 text-[11px] font-bold uppercase tracking-widest mb-1">Anual</p>
-      <p className="text-white/30 text-[13px] mb-5">El más popular entre negocios</p>
+      <p className="text-white/30 text-[13px] mb-5">El precio más bajo por mes</p>
 
       <div className="flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 mb-5"
         style={{ background: 'rgba(52,211,153,0.12)', border: '1px solid rgba(52,211,153,0.35)' }}>
