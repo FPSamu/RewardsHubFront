@@ -7,7 +7,7 @@ const sections = [
 
 Para cualquier consulta relacionada con el tratamiento de sus datos personales puede contactarnos a través de:
 • Correo electrónico: rewardshubplat@gmail.com
-• Sitio web: https://rewardshub.cloud`,
+• Sitio web: https://rewardshub.com.mx`,
   },
   {
     title: '2. TIPOS DE USUARIOS Y DATOS PERSONALES RECOPILADOS',

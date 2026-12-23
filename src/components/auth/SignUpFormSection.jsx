@@ -7,7 +7,6 @@ import { AlertMessage } from '../ui/AlertMessage';
 import { AuthDivider } from '../ui/AuthDivider';
 import { SocialButton } from '../ui/SocialButton';
 import { SubmitButton } from '../ui/SubmitButton';
-import { AccountTypeToggle } from './AccountTypeToggle';
 
 const UserIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -32,7 +31,7 @@ const EmailIcon = () => (
 
 export function SignUpFormSection({
   accountType,
-  setAccountType,
+  onChangeAccountType,
   formData,
   onChange,
   onSubmit,
@@ -58,17 +57,22 @@ export function SignUpFormSection({
 
       <div className="mb-6">
         <h2 className="text-[26px] leading-tight font-extrabold text-[#13110A] tracking-tight mb-1">
-          Crea tu cuenta
+          {isClient ? 'Crea tu cuenta de cliente' : 'Registra tu negocio'}
         </h2>
-        <p className="text-[13px] text-[#947F4E] font-medium">
-          Elige tu tipo de cuenta y empieza gratis
+        <p className="text-[13px] text-[#6B5B2E] font-medium">
+          {isClient ? '¿Tienes un negocio?' : '¿Solo quieres juntar puntos?'}{' '}
+          <button
+            type="button"
+            onClick={onChangeAccountType}
+            className="font-semibold text-[#7E4A06] underline underline-offset-2"
+          >
+            Cambiar tipo de cuenta
+          </button>
         </p>
       </div>
 
       <form onSubmit={onSubmit} className="space-y-4">
         {error && <AlertMessage>{error}</AlertMessage>}
-
-        <AccountTypeToggle value={accountType} onChange={setAccountType} />
 
         <FormInput
           id={`signup-name${nameSuffix}`}

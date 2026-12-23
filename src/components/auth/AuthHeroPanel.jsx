@@ -29,8 +29,6 @@ const CheckIcon = () => (
   </svg>
 );
 
-const AVATAR_COLORS = ['#EBA626', '#C47D10', '#FAE5AD', '#6B3A00'];
-
 const CONTENT = {
   login: {
     title: (
@@ -60,6 +58,20 @@ const CONTENT = {
     icon: 'store',
     bullets: null,
   },
+  signup: {
+    title: (
+      <>
+        Cada compra<br />
+        <span className="text-[#EBA626]">suma</span> para<br />
+        los dos
+      </>
+    ),
+    description: 'Los clientes juntan puntos con un solo QR. Los negocios los ven regresar.',
+    featureTitle: 'Un solo QR para todos los negocios',
+    featureDescription: 'Funciona con la cámara de cualquier celular, sin terminales ni tarjetas de plástico.',
+    icon: 'check',
+    bullets: null,
+  },
   signup_client: {
     badge: 'Para clientes',
     title: (
@@ -70,9 +82,8 @@ const CONTENT = {
       </>
     ),
     description: 'Acumula puntos con cada visita y canjéalos por recompensas exclusivas en negocios cerca de ti.',
-    featureTitle: 'Únete a miles de clientes satisfechos',
+    featureTitle: 'Un solo QR para todos tus negocios',
     featureDescription: 'Tu código QR único te abre las puertas a increíbles beneficios.',
-    avatarLabel: '+15k clientes activos',
     bullets: ['Genera tu código QR único', 'Acumula puntos automáticamente', 'Canjea recompensas exclusivas'],
   },
   signup_business: {
@@ -87,14 +98,13 @@ const CONTENT = {
     description: 'Crea tu programa de puntos personalizado, escanea QR y construye una base de clientes leales.',
     featureTitle: 'Configura en minutos, resultados en días',
     featureDescription: 'Sistema de puntos listo para usar desde el primer escaneo de QR.',
-    avatarLabel: '+2k negocios activos',
     bullets: ['Escanea QR de clientes', 'Configura tu sistema de puntos', 'Gestiona tu base de clientes'],
   },
 };
 
-export function AuthHeroPanel({ mode = 'login', accountType = 'client', loginMode = 'default' }) {
+export function AuthHeroPanel({ mode = 'login', accountType = null, loginMode = 'default' }) {
   const contentKey =
-    mode === 'login' ? (loginMode === 'cashier' ? 'login_cashier' : 'login') : `signup_${accountType}`;
+    mode === 'login' ? (loginMode === 'cashier' ? 'login_cashier' : 'login') : accountType ? `signup_${accountType}` : 'signup';
   const content = CONTENT[contentKey];
   const FeatureIcon = FEATURE_ICONS[content.icon] || StarIcon;
 
@@ -177,22 +187,6 @@ export function AuthHeroPanel({ mode = 'login', accountType = 'client', loginMod
             <p className="text-[#7A6A45] text-[12px] leading-snug">{content.featureDescription}</p>
           </div>
         </div>
-        {content.avatarLabel && (
-          <div className="flex items-center gap-2 mt-4">
-            <div className="flex -space-x-2">
-              {AVATAR_COLORS.map((color, i) => (
-                <div
-                  key={i}
-                  className="w-7 h-7 rounded-full border-2 border-[#0D0B07] flex items-center justify-center text-[10px] font-bold text-[#0D0B07]"
-                  style={{ background: color }}
-                >
-                  {['A', 'B', 'C', 'D'][i]}
-                </div>
-              ))}
-            </div>
-            <span className="text-[#7A6A45] text-[12px] font-medium">{content.avatarLabel}</span>
-          </div>
-        )}
       </div>
     </div>
   );

@@ -39,7 +39,7 @@ const BASE_PLANS = [
     features: [
       'Todo lo del plan mensual',
       'Equivale a $299 al mes',
-      'Ahorro de $1,188 vs mensual',
+      'Ahorro de $1,189 vs mensual',
       'Soporte prioritario',
       'Actualizaciones premium anticipadas',
     ],
