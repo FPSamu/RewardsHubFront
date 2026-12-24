@@ -41,6 +41,15 @@ export const unblockAccount = setBlocked('unblock');
 export const getOpenInvoices = (id) => get(`/businesses/${id}/open-invoices`).then((r) => r.invoices);
 export const sendTemporaryPin = (id) => adminApi.post(`/businesses/${id}/temporary-pin`).then((r) => r.data.email);
 
+export const listEmails = (filters) => get('/emails', filters);
+export const listPushes = (page) => get('/pushes', { page });
+
+export const listCards = () => get('/cards').then((r) => r.cards);
+export const createCard = (card) => adminApi.post('/cards', card).then((r) => r.data.card);
+export const updateCard = (id, changes) => adminApi.patch(`/cards/${id}`, changes).then((r) => r.data.card);
+/** Devuelve la dirección pública de la imagen ya recortada. */
+export const uploadCardImage = (file) => adminApi.postForm('/cards/image', { image: file }).then((r) => r.data.imageUrl);
+
 export const errorMessage = (err) =>
   err.response?.data?.message
   || (err.response ? 'El servidor no pudo completar la solicitud.' : 'No se pudo conectar con el servidor. Revisa tu conexión.');

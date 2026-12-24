@@ -15,16 +15,20 @@ const ACTIONS = {
   'billing.pause': 'Pausó los cobros de',
   'billing.resume': 'Reanudó los cobros de',
   'business.temporaryPin': 'Envió un PIN temporal a',
+  'card.create': 'Creó la tarjeta',
+  'card.update': 'Cambió la tarjeta',
 };
 
 const FIELDS = {
   key: 'Clave', description: 'Descripción', enabled: 'Encendida', apps: 'Dónde aplica', platforms: 'Plataformas', minVersion: 'Versión mínima',
   audience: 'Para quién', userIds: 'Clientes elegidos', businessIds: 'Negocios elegidos', percentage: 'Porcentaje',
   reviewBy: 'Revisar antes del', isInternal: 'Cuenta interna',
+  title: 'Título', text: 'Texto', imageUrl: 'Imagen', buttonLabel: 'Texto del botón', buttonUrl: 'Enlace del botón',
+  startDay: 'Primer día', endDay: 'Último día', isActive: 'Publicada',
 };
 
 /** La acción ya dice qué cambió. */
-const WITHOUT_CHANGES = ['flag.create', 'account.block', 'account.unblock', 'billing.pause', 'billing.resume'];
+const WITHOUT_CHANGES = ['flag.create', 'account.block', 'account.unblock', 'billing.pause', 'billing.resume', 'card.create'];
 
 const NAMES = Object.fromEntries([...APPS, ...AUDIENCES, ['ios', 'iOS'], ['android', 'Android']]);
 
@@ -40,6 +44,7 @@ const PATHS = { customer: 'clientes', business: 'negocios' };
 
 const Target = ({ entry }) => {
   const path = PATHS[entry.targetType];
+  if (entry.targetType === 'homeCard') return <Link to="/plataforma/mensajes" className="font-semibold underline underline-offset-2">{entry.targetName ?? 'tarjeta eliminada'}</Link>;
   if (!path) return <span className="break-all font-mono text-[14px]">{entry.targetId}</span>;
   return (
     <Link to={`/plataforma/${path}/${entry.targetId}`} className="font-semibold underline underline-offset-2">

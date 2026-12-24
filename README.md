@@ -174,6 +174,8 @@ Not the per-business admin area; every permission is checked by the API.
 - `/plataforma` - Platform metrics and businesses that need attention
 - `/plataforma/negocios`, `/plataforma/negocios/:id` - Businesses. Block, unblock or send a temporary PIN from the detail
 - `/plataforma/clientes`, `/plataforma/clientes/:id` - Customers. Block or unblock from the detail. Opening one is logged
+- `/plataforma/mensajes` - Card on the customer app's home screen, with a preview
+- `/plataforma/mensajes/correos`, `/plataforma/mensajes/notificaciones` - Email and push history
 - `/plataforma/funciones` - Feature flags
 - `/plataforma/registro` - Audit log
 

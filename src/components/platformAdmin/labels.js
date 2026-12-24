@@ -39,6 +39,10 @@ export const today = () => {
   return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
 };
 
+const MEXICO_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit' });
+/** AAAA-MM-DD en la Ciudad de México, como los días de la tarjeta. */
+export const mexicoDay = (date = new Date()) => MEXICO_DAY.format(date);
+
 // ─── Métricas y cuentas ───────────────────────────────────────────────────────
 
 export const SUBSCRIPTIONS = {

@@ -5,6 +5,7 @@ const ITEMS = [
   ['', 'Resumen', 'M4 13h6V4H4zm10 7h6V4h-6zM4 20h6v-3H4z'],
   ['negocios', 'Negocios', 'M4 10v10h16V10M3 10l2-6h14l2 6zm7 10v-6h4v6'],
   ['clientes', 'Clientes', 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 10a8 8 0 0 1 16 0'],
+  ['mensajes', 'Mensajes', 'M4 6h16v12H4zm0 1l8 6 8-6'],
   ['funciones', 'Funciones', 'M8 6h8a5 5 0 0 1 0 12H8A5 5 0 0 1 8 6zm0 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],
   ['registro', 'Registro', 'M6 3h12v18H6zm3 5h6m-6 4h6m-6 4h4'],
 ];
@@ -21,12 +22,12 @@ export const PanelNav = () => {
     >
       <ul className="flex md:sticky md:top-8 md:flex-col md:gap-1">
         {ITEMS.map(([path, label, icon]) => (
-          <li key={label} className="min-w-0 flex-1">
+          <li key={label} className="flex-auto">
             <NavLink
               to={path ? `/plataforma/${path}` : '/plataforma'}
               end={!path}
               className={({ isActive }) =>
-                `flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[12px] font-semibold md:min-h-[44px] md:flex-row md:justify-start md:gap-3 md:rounded-md md:px-3 md:text-[15px] ${
+                `flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[12px] font-semibold max-[359px]:text-[11px] md:min-h-[44px] md:flex-row md:justify-start md:gap-3 md:rounded-md md:px-3 md:text-[15px] ${
                   isActive ? 'text-neutral-950 md:bg-brand-muted' : 'text-neutral-600 hover:text-neutral-950'
                 }`}
             >
