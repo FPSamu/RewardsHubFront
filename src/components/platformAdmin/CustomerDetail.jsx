@@ -1,6 +1,7 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getCustomer } from '../../services/platformAdmin/api';
+import { BlockSetting, BlockStatus } from './AccountBlock';
 import { formatDay, formatDayTime, formatMoney, plural, VERIFICATION } from './labels';
 import { Empty, Facts, InternalSetting, PageHeader, Resource, Section } from './parts';
 import { usePanelData } from './usePanelData';
@@ -20,6 +21,9 @@ const amount = ({ type, points, stamps }) => {
 const Detail = ({ id }) => {
   // Sin actualización automática: cada consulta queda en el registro
   const source = usePanelData(useCallback(() => getCustomer(id), [id]));
+  // Tampoco se recarga al bloquear, por lo mismo. undefined: sin cambios desde que se abrió
+  const [block, setBlock] = useState(undefined);
+  const account = source.data && { ...source.data, block: block === undefined ? source.data.block : block };
 
   return (
     <>
@@ -27,6 +31,8 @@ const Detail = ({ id }) => {
       <Resource source={source} loading="Cargando al cliente…">
         {(c) => (
           <>
+            <BlockStatus type="customer" account={account} onDone={setBlock} />
+
             <Section title="Cuenta">
               <Facts items={[
                 ['Correo', c.email],
@@ -63,6 +69,7 @@ const Detail = ({ id }) => {
               </ul>
             </Section>
 
+            <BlockSetting type="customer" account={account} onDone={setBlock} />
             <InternalSetting type="customer" id={c.id} initial={c.isInternal} />
           </>
         )}

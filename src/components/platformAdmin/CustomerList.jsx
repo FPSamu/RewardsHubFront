@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { listCustomers } from '../../services/platformAdmin/api';
 import { formatDay, timeAgo, VERIFICATION } from './labels';
-import { Empty, InternalTag, PageHeader, Pagination, Resource, SearchBox } from './parts';
+import { BlockedTag, Empty, InternalTag, PageHeader, Pagination, Resource, SearchBox } from './parts';
 import { useListFilters, usePanelData } from './usePanelData';
 
 export const CustomerList = () => {
@@ -24,7 +24,7 @@ export const CustomerList = () => {
                   <li key={c.id}>
                     <Link to={c.id} className="grid gap-x-6 gap-y-1 px-4 py-3 text-[14px] text-neutral-700 hover:bg-neutral-50 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] sm:items-center">
                       <span className="min-w-0">
-                        <span className="flex items-center gap-2 text-[15px] font-semibold text-neutral-950"><span className="truncate">{c.name}</span>{c.isInternal && <InternalTag />}</span>
+                        <span className="flex items-center gap-2 text-[15px] font-semibold text-neutral-950"><span className="truncate">{c.name}</span>{c.isInternal && <InternalTag />}{c.isBlocked && <BlockedTag />}</span>
                         <span className="block truncate">{c.email}</span>
                       </span>
                       <span>Correo: {VERIFICATION[c.emailVerification].toLowerCase()}</span>

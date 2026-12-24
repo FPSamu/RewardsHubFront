@@ -19,8 +19,8 @@ export const usePanelData = (load, { refresh = false } = {}) => {
   const [state, setState] = useState({ data: null, source: null, updatedAt: null, error: '', startedAt: null });
   const current = useRef({ load: null, busy: false });
 
-  const run = useCallback(() => {
-    if (current.current.busy && current.current.load === load) return;
+  const run = useCallback((force = false) => {
+    if (!force && current.current.busy && current.current.load === load) return;
     const request = { load, busy: true };
     current.current = request;
     setState((s) => ({ ...s, startedAt: Date.now() }));
@@ -59,7 +59,9 @@ export const usePanelData = (load, { refresh = false } = {}) => {
     };
   }, [refresh, run]);
 
-  return { ...state, stale: state.data !== null && state.source !== load, reload: run };
+  // Tras un cambio, lo que ya venía en camino es anterior a él: se pide de nuevo
+  const reload = useCallback(() => run(true), [run]);
+  return { ...state, stale: state.data !== null && state.source !== load, reload };
 };
 
 /**

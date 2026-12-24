@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 import { getBusiness } from '../../services/platformAdmin/api';
+import { BlockSetting, BlockStatus, TemporaryPin } from './AccountBlock';
 import { formatCount, formatDay, formatDayTime, formatMoney, PLANS, SUBSCRIPTIONS, SYSTEM_TYPES, VERIFICATION } from './labels';
 import { Empty, Facts, InternalSetting, PageHeader, Resource, Section } from './parts';
 import { TrendChart } from './TrendChart';
@@ -15,6 +16,8 @@ const Detail = ({ id }) => {
       <Resource source={source} loading="Cargando el negocio…">
         {(b) => (
           <>
+            <BlockStatus type="business" account={b} onDone={source.reload} />
+
             <Section title="Actividad" hint={b.isActive ? 'Activo: tiene transacciones en los últimos 7 días.' : 'Inactivo: no tiene transacciones en los últimos 7 días.'}>
               <Facts items={[
                 ['Clientes', formatCount(b.customers)],
@@ -80,6 +83,8 @@ const Detail = ({ id }) => {
               ]} />
             </Section>
 
+            <TemporaryPin business={b} />
+            <BlockSetting type="business" account={b} onDone={source.reload} />
             <InternalSetting key={String(b.isInternal)} type="business" id={b.id} initial={b.isInternal} />
           </>
         )}
