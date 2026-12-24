@@ -1,6 +1,6 @@
 {
   "name": "rewardshub-frontend",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "RewardsHub Frontend - Universal rewards and fidelization platform",
   "main": "index.js",
   "scripts": {
