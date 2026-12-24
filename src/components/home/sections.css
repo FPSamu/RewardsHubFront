@@ -15,7 +15,7 @@
   font: 400 19px/1.5 'Host Grotesk', system-ui, sans-serif;
 }
 .rhl section { position: relative; }
-.rhl section h2 { font: 400 clamp(34px, 4.7vw, 78px) / 1 var(--rhl-display); letter-spacing: -0.018em; text-wrap: balance; }
+.rhl section:not(.rhc-story) h2 { font: 400 clamp(34px, 4.7vw, 78px) / 1 var(--rhl-display); letter-spacing: -0.018em; text-wrap: balance; }
 .rhl a:focus-visible,
 .rhl button:focus-visible { outline: 3px solid var(--rhl-ink); outline-offset: 3px; }
 .rhl .rhl-clients a:focus-visible,
