@@ -5,6 +5,9 @@
  */
 import { FRAMES, SPOTS } from './frames';
 
+/** Celular en vertical. La misma condición está en CounterOpening.css. */
+export const TALL = '(max-width: 599px) and (max-aspect-ratio: 8/10)';
+
 const BASE = '/counter/v2';
 const LAST = FRAMES[FRAMES.length - 1];
 
@@ -185,7 +188,7 @@ class Reel {
  */
 export function playFilm({ story, pin, canvas, calm, stillAt, onUpdate }) {
   const ctx = canvas.getContext('2d');
-  const tall = window.matchMedia('(max-aspect-ratio: 52/100)');
+  const tall = window.matchMedia(TALL);
   let reel = null;
   let raf = 0;
   let before = 0;
