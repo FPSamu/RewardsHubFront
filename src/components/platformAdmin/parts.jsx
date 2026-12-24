@@ -101,6 +101,23 @@ export const Field = ({ label, hint, children }) => {
   );
 };
 
+export const Choices = ({ legend, type, options, isChecked, onChange }) => {
+  const name = useId();
+  return (
+    <fieldset>
+      <legend className="mb-1 text-[14px] font-semibold text-neutral-900">{legend}</legend>
+      <div className="flex flex-wrap gap-x-5">
+        {options.map(([value, label]) => (
+          <label key={value} className="flex min-h-[44px] cursor-pointer items-center gap-2 text-[15px] text-neutral-900">
+            <input type={type} name={name} checked={isChecked(value)} onChange={() => onChange(value)} className="h-4 w-4 accent-brand-primary" />
+            {label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+};
+
 export const selectClass =
   'min-h-[44px] rounded-md border border-neutral-300 bg-white px-3 text-[15px] text-neutral-950 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-border';
 
@@ -111,7 +128,7 @@ export const Select = ({ label, value, onChange, options }) => (
 );
 
 /** Busca 300 ms después de la última tecla. */
-export const SearchBox = ({ value, onSearch }) => {
+export const SearchBox = ({ value, onSearch, label = 'Buscar por nombre o correo' }) => {
   const [text, setText] = useState(value);
   const handler = useRef(onSearch);
   handler.current = onSearch;
@@ -123,8 +140,8 @@ export const SearchBox = ({ value, onSearch }) => {
   return (
     <input
       type="search"
-      aria-label="Buscar por nombre o correo"
-      placeholder="Buscar por nombre o correo"
+      aria-label={label}
+      placeholder={label}
       maxLength={100}
       autoCapitalize="none"
       autoCorrect="off"

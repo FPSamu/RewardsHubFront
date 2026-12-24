@@ -1,29 +1,12 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import { errorMessage } from '../../services/platformAdmin/api';
 import { APPS, AUDIENCES, PLATFORMS } from './labels';
-import { Field, inputClass } from './parts';
+import { Choices, Field, inputClass } from './parts';
 import { ErrorNote } from './Status';
 
 const EMPTY = {
   key: '', description: '', apps: [], platforms: ['ios', 'android'], minVersion: '',
   audience: 'everyone', userIds: [], businessIds: [], percentage: 10, reviewBy: '',
-};
-
-const Choices = ({ legend, type, options, isChecked, onChange }) => {
-  const name = useId();
-  return (
-    <fieldset>
-      <legend className="mb-1 text-[14px] font-semibold text-neutral-900">{legend}</legend>
-      <div className="flex flex-wrap gap-x-5">
-        {options.map(([value, label]) => (
-          <label key={value} className="flex min-h-[44px] cursor-pointer items-center gap-2 text-[15px] text-neutral-900">
-            <input type={type} name={name} checked={isChecked(value)} onChange={() => onChange(value)} className="h-4 w-4 accent-brand-primary" />
-            {label}
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
 };
 
 const parseIds = (text) => text.split(/[\s,;]+/).filter(Boolean);

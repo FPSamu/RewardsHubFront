@@ -3,11 +3,14 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { AuditLog } from '../components/platformAdmin/AuditLog';
 import { BusinessDetail } from '../components/platformAdmin/BusinessDetail';
 import { BusinessList } from '../components/platformAdmin/BusinessList';
+import { CardsPanel } from '../components/platformAdmin/CardsPanel';
 import { CustomerDetail } from '../components/platformAdmin/CustomerDetail';
 import { CustomerList } from '../components/platformAdmin/CustomerList';
+import { EmailLog } from '../components/platformAdmin/EmailLog';
 import { FlagsPanel } from '../components/platformAdmin/FlagsPanel';
 import { Overview } from '../components/platformAdmin/Overview';
 import { PanelNav } from '../components/platformAdmin/PanelNav';
+import { PushLog } from '../components/platformAdmin/PushLog';
 import { ErrorNote, Loading } from '../components/platformAdmin/Status';
 import { AuthErrorContext } from '../components/platformAdmin/usePanelData';
 import { SocialButton } from '../components/ui/SocialButton';
@@ -140,6 +143,9 @@ const PlatformAdmin = () => {
           <Route path="negocios/:id" element={<BusinessDetail />} />
           <Route path="clientes" element={<CustomerList />} />
           <Route path="clientes/:id" element={<CustomerDetail />} />
+          <Route path="mensajes" element={<CardsPanel />} />
+          <Route path="mensajes/correos" element={<EmailLog />} />
+          <Route path="mensajes/notificaciones" element={<PushLog />} />
           <Route path="funciones" element={<FlagsPanel onAuthError={onAuthError} />} />
           <Route path="registro" element={<AuditLog />} />
           <Route path="*" element={<Navigate to="/plataforma" replace />} />
