@@ -1,0 +1,27 @@
+/**
+ * Cliente HTTP del panel. No reutiliza services/api.js, que agrega los tokens de
+ * negocio y manda a /login ante un 401.
+ */
+import axios from 'axios';
+import { getAdminToken } from './auth';
+
+const adminApi = axios.create({
+  baseURL: `${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/platform-admin`,
+  // Render gratis tarda alrededor de un minuto en despertar
+  timeout: 90_000,
+});
+
+adminApi.interceptors.request.use(async (config) => {
+  config.headers.Authorization = `Bearer ${await getAdminToken()}`;
+  return config;
+});
+
+export const getSession = () => adminApi.get('/session').then((r) => r.data);
+export const listFlags = () => adminApi.get('/flags').then((r) => r.data.flags);
+export const createFlag = (flag) => adminApi.post('/flags', flag).then((r) => r.data.flag);
+export const updateFlag = (key, changes) =>
+  adminApi.patch(`/flags/${encodeURIComponent(key)}`, changes).then((r) => r.data.flag);
+
+export const errorMessage = (err) =>
+  err.response?.data?.message
+  || (err.response ? 'El servidor no pudo completar la solicitud.' : 'No se pudo conectar con el servidor. Revisa tu conexión.');
