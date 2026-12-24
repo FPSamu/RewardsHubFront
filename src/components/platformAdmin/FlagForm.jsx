@@ -1,25 +1,12 @@
 import { useId, useState } from 'react';
 import { errorMessage } from '../../services/platformAdmin/api';
 import { APPS, AUDIENCES, PLATFORMS } from './labels';
+import { Field, inputClass } from './parts';
 import { ErrorNote } from './Status';
 
 const EMPTY = {
   key: '', description: '', apps: [], platforms: ['ios', 'android'], minVersion: '',
   audience: 'everyone', userIds: [], businessIds: [], percentage: 10, reviewBy: '',
-};
-
-const inputClass =
-  'w-full rounded-md border border-neutral-300 bg-white px-3 py-2.5 text-[15px] text-neutral-950 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-border';
-
-const Field = ({ label, hint, children }) => {
-  const id = useId();
-  return (
-    <div>
-      <label htmlFor={id} className="mb-1 block text-[14px] font-semibold text-neutral-900">{label}</label>
-      {children({ id, 'aria-describedby': hint ? `${id}-hint` : undefined })}
-      {hint && <p id={`${id}-hint`} className="mt-1 text-[13px] text-neutral-600">{hint}</p>}
-    </div>
-  );
 };
 
 const Choices = ({ legend, type, options, isChecked, onChange }) => {

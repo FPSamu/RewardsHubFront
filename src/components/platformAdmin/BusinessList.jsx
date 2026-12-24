@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { listBusinesses } from '../../services/platformAdmin/api';
 import { ACTIVITY, plural, SUBSCRIPTIONS, timeAgo, VERIFICATION } from './labels';
-import { Empty, InternalTag, PageHeader, Pagination, Resource, SearchBox, Select } from './parts';
+import { BlockedTag, Empty, InternalTag, PageHeader, Pagination, Resource, SearchBox, Select } from './parts';
 import { useListFilters, usePanelData } from './usePanelData';
 
 export const BusinessList = () => {
@@ -31,7 +31,7 @@ export const BusinessList = () => {
                   <li key={b.id}>
                     <Link to={b.id} className="grid gap-x-6 gap-y-1 px-4 py-3 text-[14px] text-neutral-700 hover:bg-neutral-50 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] sm:items-center">
                       <span className="min-w-0">
-                        <span className="flex items-center gap-2 text-[15px] font-semibold text-neutral-950"><span className="truncate">{b.name}</span>{b.isInternal && <InternalTag />}</span>
+                        <span className="flex items-center gap-2 text-[15px] font-semibold text-neutral-950"><span className="truncate">{b.name}</span>{b.isInternal && <InternalTag />}{b.isBlocked && <BlockedTag />}</span>
                         <span className="block truncate">{b.email}</span>
                         <span className="block text-[13px] text-neutral-600">Correo: {VERIFICATION[b.emailVerification].toLowerCase()}</span>
                       </span>

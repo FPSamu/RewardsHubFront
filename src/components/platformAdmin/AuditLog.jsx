@@ -10,6 +10,11 @@ const ACTIONS = {
   'flag.update': 'Cambió la función',
   'customer.view': 'Abrió al cliente',
   'account.internal': 'Cambió la marca interna de',
+  'account.block': 'Bloqueó a',
+  'account.unblock': 'Desbloqueó a',
+  'billing.pause': 'Pausó los cobros de',
+  'billing.resume': 'Reanudó los cobros de',
+  'business.temporaryPin': 'Envió un PIN temporal a',
 };
 
 const FIELDS = {
@@ -17,6 +22,9 @@ const FIELDS = {
   audience: 'Para quién', userIds: 'Clientes elegidos', businessIds: 'Negocios elegidos', percentage: 'Porcentaje',
   reviewBy: 'Revisar antes del', isInternal: 'Cuenta interna',
 };
+
+/** La acción ya dice qué cambió. */
+const WITHOUT_CHANGES = ['flag.create', 'account.block', 'account.unblock', 'billing.pause', 'billing.resume'];
 
 const NAMES = Object.fromEntries([...APPS, ...AUDIENCES, ['ios', 'iOS'], ['android', 'Android']]);
 
@@ -59,7 +67,7 @@ export const AuditLog = () => {
                       <p className="text-[15px] text-neutral-950">{ACTIONS[e.action] ?? e.action} <Target entry={e} /></p>
                       <p className="tabular-nums">{formatDayTime(e.createdAt)}</p>
                     </div>
-                    {e.action !== 'flag.create' && e.changes.map((c) => (
+                    {!WITHOUT_CHANGES.includes(e.action) && e.changes.map((c) => (
                       <p key={c.field} className="break-words">{FIELDS[c.field] ?? c.field}: {show(c.field, c.before)} → {show(c.field, c.after)}</p>
                     ))}
                     {e.reason && <p className="break-words">Motivo: {e.reason}</p>}

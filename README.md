@@ -172,8 +172,8 @@ Authentication uses JWT tokens stored in localStorage.
 Not the per-business admin area; every permission is checked by the API.
 
 - `/plataforma` - Platform metrics and businesses that need attention
-- `/plataforma/negocios`, `/plataforma/negocios/:id` - Businesses
-- `/plataforma/clientes`, `/plataforma/clientes/:id` - Customers. Opening one is logged
+- `/plataforma/negocios`, `/plataforma/negocios/:id` - Businesses. Block, unblock or send a temporary PIN from the detail
+- `/plataforma/clientes`, `/plataforma/clientes/:id` - Customers. Block or unblock from the detail. Opening one is logged
 - `/plataforma/funciones` - Feature flags
 - `/plataforma/registro` - Audit log
 

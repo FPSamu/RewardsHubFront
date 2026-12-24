@@ -34,6 +34,13 @@ export const getCustomer = (id) => get(`/customers/${id}`).then((r) => r.custome
 export const listAudit = (page) => get('/audit', { page });
 export const setInternal = (type, id, isInternal) => adminApi.patch(`/accounts/${type}/${id}/internal`, { isInternal });
 
+const setBlocked = (action) => (type, id, body) => adminApi.post(`/accounts/${type}/${id}/${action}`, body).then((r) => r.data);
+/** `body`: { reason, pauseBilling }. Repetirla sirve para reintentar los cobros si Stripe falló. */
+export const blockAccount = setBlocked('block');
+export const unblockAccount = setBlocked('unblock');
+export const getOpenInvoices = (id) => get(`/businesses/${id}/open-invoices`).then((r) => r.invoices);
+export const sendTemporaryPin = (id) => adminApi.post(`/businesses/${id}/temporary-pin`).then((r) => r.data.email);
+
 export const errorMessage = (err) =>
   err.response?.data?.message
   || (err.response ? 'El servidor no pudo completar la solicitud.' : 'No se pudo conectar con el servidor. Revisa tu conexión.');

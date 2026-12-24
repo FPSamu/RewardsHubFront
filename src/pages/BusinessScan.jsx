@@ -122,7 +122,8 @@ const BusinessScan = () => {
                 try {
                     const memberships = await membershipService.getClientMembership(userId);
                     setClientMemberships(Array.isArray(memberships) ? memberships : []);
-                } catch {
+                } catch (err) {
+                    if (err.response?.data?.code === 'CUSTOMER_BLOCKED') throw err.response.data;
                     setClientMemberships([]);
                 }
                 setMembershipAction(null);
@@ -191,6 +192,12 @@ const BusinessScan = () => {
             }
         } catch (err) {
             console.error('Error checking rewards:', err);
+            // Cuenta suspendida: no tiene caso seguir con la compra
+            if (err?.code === 'CUSTOMER_BLOCKED') {
+                setError(err.message);
+                setStep('error');
+                return;
+            }
             // If error checking rewards, only proceed with transaction in 'both' mode
             if (rewardType === 'both') {
                 await processTransaction(userId);

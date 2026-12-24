@@ -33,6 +33,11 @@ const firebaseMessage = (code) => {
   return map[code] || 'Error de autenticación. Intenta de nuevo.';
 };
 
+// Los errores de nuestra API con código propio ya traen un mensaje para mostrar
+// (cuenta suspendida, sin cuenta con ese correo). Hay que revisarlos antes que
+// los de Firebase: axios también pone `err.code` en cualquier respuesta fallida.
+const codedApiError = (err) => (err.response?.data?.code ? err.response.data : null);
+
 // ─── Internal helpers ─────────────────────────────────────────────────────────
 
 const getStorage = () =>
@@ -124,6 +129,8 @@ const authService = {
       saveSession({ token, refreshToken, user, apiRole: role }, rememberMe);
       return res.data;
     } catch (err) {
+      const apiError = codedApiError(err);
+      if (apiError) throw apiError;
       // Translate Firebase codes → Spanish. Re-throw API errors as-is.
       if (err.code) throw new Error(firebaseMessage(err.code));
       throw err.response?.data || err;
@@ -172,10 +179,12 @@ const authService = {
       saveSession({ token, refreshToken, user, apiRole: role }, rememberMe);
       return res.data;
     } catch (err) {
-      if (err.code) throw new Error(firebaseMessage(err.code));
-      if (err.response?.status === 409) {
+      const apiError = codedApiError(err);
+      if (apiError) {
         await signOut(auth).catch(() => {});
+        throw apiError;
       }
+      if (err.code) throw new Error(firebaseMessage(err.code));
       throw err.response?.data || err;
     }
   },
