@@ -1,5 +1,6 @@
 import axios from 'axios';
 import * as adminPinService from './adminPinService';
+import { clearFlags } from './flagStore';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
@@ -51,6 +52,7 @@ const clearAndRedirect = () => {
     localStorage.removeItem(k);
     sessionStorage.removeItem(k);
   });
+  clearFlags();
   window.location.href = '/login';
 };
 

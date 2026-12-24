@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import Landing from './pages/Landing'
 import AuthPage from './pages/AuthPage'
@@ -29,6 +30,9 @@ import BusinessSettings from './pages/BusinessSettings'
 import BusinessLocations from './pages/BusinessLocations'
 import './App.css'
 
+// Aparte, para que clientes y negocios no descarguen el panel de la plataforma
+const PlatformAdmin = lazy(() => import('./pages/PlatformAdmin'))
+
 function App() {
     return (
         <Router>
@@ -48,6 +52,9 @@ function App() {
                     <Route path="/business/reset-password" element={<ResetPassword />} />
                     <Route path="/user/verify-email" element={<VerifyEmail />} />
                     <Route path="/business/verify-email" element={<VerifyEmail />} />
+
+                    {/* Panel de la plataforma: distinto del área admin de cada negocio */}
+                    <Route path="/plataforma" element={<Suspense fallback={null}><PlatformAdmin /></Suspense>} />
 
                     {/* Client Dashboard */}
                     <Route path="/client" element={<Navigate to="/client/dashboard" replace />} />

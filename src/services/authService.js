@@ -7,6 +7,7 @@ import {
 import { auth, googleProvider } from '../firebase';
 import api from './api';
 import { clearSubscriptionCache } from './subscriptionService';
+import { clearFlags } from './flagStore';
 
 // ─── Storage keys ────────────────────────────────────────────────────────────
 
@@ -50,6 +51,8 @@ const saveSession = ({ token, refreshToken, user, apiRole }, rememberMe) => {
   const persist = shouldPersist(apiRole, rememberMe);
   const storage = persist ? localStorage  : sessionStorage;
   const evicted = persist ? sessionStorage : localStorage;
+  // Pudieron quedar las de otra cuenta que entró antes en este navegador
+  clearFlags();
   KEYS.forEach((k) => evicted.removeItem(k));
   evicted.removeItem('userType');
 
@@ -96,6 +99,7 @@ const authService = {
       sessionStorage.removeItem(k);
     });
     clearSubscriptionCache();
+    clearFlags();
   },
 
   // ── Email check ─────────────────────────────────────────────────────────────

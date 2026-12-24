@@ -168,6 +168,9 @@ Authentication uses JWT tokens stored in localStorage.
 - `/signup/client` - Client registration
 - `/signup/business` - Business registration
 
+### Platform Admin (Google account listed in the API's `PLATFORM_ADMIN_UIDS`)
+- `/plataforma` - Feature flags. Not the per-business admin area; every permission is checked by the API
+
 ### Client Routes (Protected)
 - `/client/dashboard` - Client home
 - `/client/dashboard/points` - Points & rewards

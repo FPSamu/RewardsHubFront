@@ -6,9 +6,11 @@ import * as adminPinService from '../services/adminPinService';
 import AdminPinModal from './AdminPinModal';
 import { BusinessHeader } from './business/layout/BusinessHeader';
 import { BusinessDrawer } from './business/layout/BusinessDrawer';
+import { useFlagsRefresh } from '../hooks/useFlag';
 
 const BusinessLayout = () => {
   const navigate = useNavigate();
+  useFlagsRefresh();
   const [business, setBusiness]         = useState(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [showPinModal, setShowPinModal] = useState(false);

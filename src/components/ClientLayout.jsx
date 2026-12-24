@@ -4,9 +4,11 @@ import SettingsModal from './SettingsModal';
 import authService from '../services/authService';
 import { ClientHeader } from './client/layout/ClientHeader';
 import { ClientDrawer } from './client/layout/ClientDrawer';
+import { useFlagsRefresh } from '../hooks/useFlag';
 
 const ClientLayout = () => {
   const navigate = useNavigate();
+  useFlagsRefresh();
   const [isDrawerOpen, setIsDrawerOpen]     = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [currentUser, setCurrentUser]       = useState(null);
