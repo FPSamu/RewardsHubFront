@@ -54,7 +54,7 @@ function App() {
                     <Route path="/business/verify-email" element={<VerifyEmail />} />
 
                     {/* Panel de la plataforma: distinto del área admin de cada negocio */}
-                    <Route path="/plataforma" element={<Suspense fallback={null}><PlatformAdmin /></Suspense>} />
+                    <Route path="/plataforma/*" element={<Suspense fallback={null}><PlatformAdmin /></Suspense>} />
 
                     {/* Client Dashboard */}
                     <Route path="/client" element={<Navigate to="/client/dashboard" replace />} />

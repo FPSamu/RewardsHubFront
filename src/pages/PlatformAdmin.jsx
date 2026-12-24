@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { AuditLog } from '../components/platformAdmin/AuditLog';
+import { BusinessDetail } from '../components/platformAdmin/BusinessDetail';
+import { BusinessList } from '../components/platformAdmin/BusinessList';
+import { CustomerDetail } from '../components/platformAdmin/CustomerDetail';
+import { CustomerList } from '../components/platformAdmin/CustomerList';
 import { FlagsPanel } from '../components/platformAdmin/FlagsPanel';
+import { Overview } from '../components/platformAdmin/Overview';
+import { PanelNav } from '../components/platformAdmin/PanelNav';
 import { ErrorNote, Loading } from '../components/platformAdmin/Status';
+import { AuthErrorContext } from '../components/platformAdmin/usePanelData';
 import { SocialButton } from '../components/ui/SocialButton';
 import { errorMessage, getSession } from '../services/platformAdmin/api';
 import { signInAdmin, signOutAdmin, watchAdmin } from '../services/platformAdmin/auth';
@@ -10,13 +19,18 @@ import { signInAdmin, signOutAdmin, watchAdmin } from '../services/platformAdmin
  * Esconder esta página no protege nada: todo permiso se comprueba en el servidor.
  */
 
-const useNoIndex = () => {
+const GA_DISABLE = 'ga-disable-G-R46MPPM6VW';
+
+/** Fuera de los buscadores y de Google Analytics: las direcciones llevan ids de cuentas. */
+const usePrivatePage = () => {
   useEffect(() => {
+    window[GA_DISABLE] = true;
     const robots = document.querySelector('meta[name="robots"]');
     const before = { title: document.title, robots: robots?.content };
     document.title = 'Plataforma | RewardsHub';
     if (robots) robots.content = 'noindex, nofollow';
     return () => {
+      window[GA_DISABLE] = false;
       document.title = before.title;
       if (robots) robots.content = before.robots;
     };
@@ -69,7 +83,7 @@ const ProxyNote = ({ session }) => {
 };
 
 const PlatformAdmin = () => {
-  useNoIndex();
+  usePrivatePage();
   // undefined: Firebase todavía no dice si hay sesión
   const [user, setUser] = useState(undefined);
   const [session, setSession] = useState(null);
@@ -119,17 +133,26 @@ const PlatformAdmin = () => {
     }
     if (!session) return <Loading>Comprobando el acceso…</Loading>;
     return (
-      <>
-        <FlagsPanel onAuthError={onAuthError} />
+      <AuthErrorContext.Provider value={onAuthError}>
+        <Routes>
+          <Route index element={<Overview />} />
+          <Route path="negocios" element={<BusinessList />} />
+          <Route path="negocios/:id" element={<BusinessDetail />} />
+          <Route path="clientes" element={<CustomerList />} />
+          <Route path="clientes/:id" element={<CustomerDetail />} />
+          <Route path="funciones" element={<FlagsPanel onAuthError={onAuthError} />} />
+          <Route path="registro" element={<AuditLog />} />
+          <Route path="*" element={<Navigate to="/plataforma" replace />} />
+        </Routes>
         <ProxyNote session={session} />
-      </>
+      </AuthErrorContext.Provider>
     );
   };
 
   return (
     <div className="min-h-dvh bg-neutral-50">
       <header className="border-b border-neutral-200 bg-white">
-        <div className="mx-auto flex min-h-[56px] max-w-4xl items-center justify-between gap-4 px-4">
+        <div className="mx-auto flex min-h-[56px] max-w-6xl items-center justify-between gap-4 px-4">
           <span className="text-[15px] font-semibold text-neutral-950">RewardsHub, plataforma</span>
           {user && (
             <button type="button" onClick={signOutAdmin} className="min-h-[44px] text-[14px] font-semibold text-neutral-800 underline underline-offset-2">
@@ -138,7 +161,15 @@ const PlatformAdmin = () => {
           )}
         </div>
       </header>
-      <main className="mx-auto max-w-4xl px-4 py-8">{content()}</main>
+      {user && session && !error ? (
+        // En el celular la barra va abajo, fija: el espacio inferior evita que tape el contenido
+        <div className="mx-auto flex max-w-6xl gap-8 px-4 pb-28 pt-6 md:py-8">
+          <PanelNav />
+          <main className="min-w-0 flex-1">{content()}</main>
+        </div>
+      ) : (
+        <main className="mx-auto max-w-6xl px-4 py-8">{content()}</main>
+      )}
     </div>
   );
 };

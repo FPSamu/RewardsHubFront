@@ -22,6 +22,18 @@ export const createFlag = (flag) => adminApi.post('/flags', flag).then((r) => r.
 export const updateFlag = (key, changes) =>
   adminApi.patch(`/flags/${encodeURIComponent(key)}`, changes).then((r) => r.data.flag);
 
+const get = (path, params) => adminApi.get(path, { params }).then((r) => r.data);
+
+export const getSummary = (includeInternal) => get('/summary', { includeInternal });
+export const getAttention = (includeInternal) => get('/attention', { includeInternal });
+export const getTimeseries = (days, includeInternal) => get('/timeseries', { days, includeInternal });
+export const listBusinesses = (filters) => get('/businesses', filters);
+export const getBusiness = (id) => get(`/businesses/${id}`).then((r) => r.business);
+export const listCustomers = (filters) => get('/customers', filters);
+export const getCustomer = (id) => get(`/customers/${id}`).then((r) => r.customer);
+export const listAudit = (page) => get('/audit', { page });
+export const setInternal = (type, id, isInternal) => adminApi.patch(`/accounts/${type}/${id}/internal`, { isInternal });
+
 export const errorMessage = (err) =>
   err.response?.data?.message
   || (err.response ? 'El servidor no pudo completar la solicitud.' : 'No se pudo conectar con el servidor. Revisa tu conexión.');
