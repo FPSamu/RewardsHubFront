@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useReducedMotion } from 'framer-motion';
 
 import { HomeNav } from './HomeNav';
-import { frameUrl, playFilm } from './counter/film';
+import { frameUrl, playFilm, TALL } from './counter/film';
 import { money, PRICE_MONTH, PRICE_YEAR } from './pricing';
 import { SIGNUP, SIGNUP_CLIENT } from './links';
 import './CounterOpening.css';
@@ -72,7 +72,9 @@ export function CounterOpening() {
       client.current.style.opacity = label;
       cashier.current.style.opacity = label;
       if (label) {
-        const [cx, cy, kx, ky] = spots;
+        const [cx, , kx] = spots;
+        // En celulares cortos el rótulo se queda dentro de la pantalla
+        const [cy, ky] = [spots[1], spots[3]].map((y) => Math.min(y, window.innerHeight - 52));
         const anchor = shape === 'tall' ? 'translate(-50%, 10px)' : 'translate(calc(-100% - 10px), -50%)';
         client.current.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) ${anchor}`;
         cashier.current.style.transform = `translate3d(${kx.toFixed(1)}px, ${ky.toFixed(1)}px, 0) translate(-50%, 12px)`;
@@ -90,7 +92,7 @@ export function CounterOpening() {
       <div ref={pin} className="rhc-pin">
         <div role="img" aria-label="Mostrador de una cafetería: el cajero escanea con su celular el código QR en el celular del cliente y los puntos llegan al momento">
           <picture>
-            <source media="(max-aspect-ratio: 52/100)" srcSet={frameUrl('tall', 0)} />
+            <source media={TALL} srcSet={frameUrl('tall', 0)} />
             <img src={frameUrl('wide', 0)} alt="" className="rhc-film" />
           </picture>
           <canvas ref={canvas} className="rhc-film" />
