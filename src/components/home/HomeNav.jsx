@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { href: '#preguntas', label: 'Preguntas' },
 ];
 
-/** Logotipo en un solo color, para que cambie de tinta a blanco con la luz de la escena. */
+/** Logotipo: la R siempre en ámbar; el texto cambia de tinta a blanco con la luz de la escena. */
 export function InkLogo() {
   return (
     <Link to="/" className="rhc-logo">
