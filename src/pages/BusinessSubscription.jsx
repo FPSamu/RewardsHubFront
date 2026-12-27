@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import subscriptionService, { clearSubscriptionCache } from '../services/subscriptionService';
 import authService from '../services/authService';
@@ -7,6 +7,7 @@ import { SubscriptionHeader }  from '../components/subscription/SubscriptionHead
 import { SubscriptionHero }    from '../components/subscription/SubscriptionHero';
 import { TrialSteps }          from '../components/subscription/TrialSteps';
 import { PlanCard }            from '../components/subscription/PlanCard';
+import { PromoCodeField }      from '../components/subscription/PromoCodeField';
 import { TrustBar }            from '../components/subscription/TrustBar';
 import { ProcessingScreen }    from '../components/subscription/ProcessingScreen';
 import { AlertBanner }         from '../components/subscription/AlertBanner';
@@ -74,6 +75,13 @@ const BusinessSubscription = () => {
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
   const [processingPayment, setProcessingPayment] = useState(false);
+  const [promoCode, setPromoCode] = useState('');
+  const errorRef = useRef(null);
+
+  // En el celular los botones quedan lejos del aviso: sin esto el error no se ve
+  useEffect(() => {
+    if (error) errorRef.current?.scrollIntoView({ block: 'center' });
+  }, [error]);
 
   const lifetimeCode = searchParams.get('code');
   const showLifetimeParam = searchParams.get('show_lifetime') === 'true';
@@ -129,7 +137,7 @@ const BusinessSubscription = () => {
           setTimeout(() => { window.location.href = '/business/dashboard'; }, 1500);
         }
       } else {
-        const { url } = await subscriptionService.createCheckoutSession(plan.id, plan.id);
+        const { url } = await subscriptionService.createCheckoutSession(plan.id, plan.id, promoCode);
         window.location.href = url;
       }
     } catch (err) {
@@ -173,9 +181,11 @@ const BusinessSubscription = () => {
 
         {!hasLifetimeAccess && <TrialSteps />}
 
+        {!hasLifetimeAccess && <PromoCodeField value={promoCode} onChange={setPromoCode} disabled={loading} />}
+
         {/* Alerts */}
         {success && <AlertBanner type="success" message={success} />}
-        {error   && <AlertBanner type="error"   message={error}   />}
+        {error   && <div ref={errorRef} role="alert"><AlertBanner type="error" message={error} /></div>}
 
         {/* Plan grid */}
         <div className={`grid ${gridCols} gap-5`}>
