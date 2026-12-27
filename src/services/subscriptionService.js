@@ -54,13 +54,14 @@ export const subscriptionService = {
   // successUrl / cancelUrl are sent from the frontend so Stripe returns to the
   // correct origin (localhost in dev, production domain in prod) instead of a
   // URL hardcoded in the backend.
-  createCheckoutSession: async (priceId, plan) => {
+  createCheckoutSession: async (priceId, plan, promoCode) => {
     try {
       const successUrl = `${APP_URL}/business/subscription?session_id={CHECKOUT_SESSION_ID}&status=success`;
       const cancelUrl  = `${APP_URL}/business/subscription?canceled=true`;
       const response = await api.post("/subscription/checkout", {
         priceId,
         plan,
+        promoCode: promoCode?.trim() || undefined,
         successUrl,
         cancelUrl,
       });
